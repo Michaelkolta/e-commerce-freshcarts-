@@ -1,0 +1,24 @@
+
+"use server";
+
+import { getMyToken } from "@/utilities/token";
+import axios from "axios";
+
+
+export async function getUserCartAction() {
+    const token = await getMyToken();
+
+if(!token){
+    throw new Error("Please sign in to get your cart.");
+}
+
+const {data} = await axios.get("https://ecommerce.routemisr.com/api/v2/cart",{
+    headers: {
+        token : token as string,
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+    },
+}) 
+
+return data
+}
