@@ -398,7 +398,7 @@ export default function Navbar() {
       </div>
 
       <header className="relative w-full bg-white text-[#334155]">
-        <nav className="flex min-h-[76px] items-center gap-2 px-3 py-3 sm:gap-3 sm:px-5 lg:min-h-[86px] lg:gap-4 xl:gap-5">
+        <nav className="flex min-h-19 items-center gap-2 px-3 py-3 sm:gap-3 sm:px-5 lg:min-h-21.5 lg:gap-4 xl:gap-5">
           {/* Logo */}
           <Link href="/" className="flex shrink-0 items-center">
             <Image
@@ -410,7 +410,7 @@ export default function Navbar() {
           </Link>
 
           {/* Search: md and above */}
-          <div className="hidden min-w-[100px] flex-1 md:flex">
+          <div className="hidden min-w-25 flex-1 md:flex">
             {SearchForm}
           </div>
 
