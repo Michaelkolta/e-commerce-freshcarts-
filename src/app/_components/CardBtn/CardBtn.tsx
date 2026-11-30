@@ -1,12 +1,11 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { useContext } from "react";
 import { toast } from "sonner";
-import { cartContext } from "@/Context/CartContext";
+import { useCartContext } from "@/Context/CartContext";
 
 const CardBtn = ({ id }: { id: string }) => {
-  const { addProductCart } = useContext(cartContext);
+  const { addProductCart } = useCartContext();
 
   async function addProductToCart() {
     try {

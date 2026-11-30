@@ -4,9 +4,34 @@ import { getUserCartAction } from "@/cartAction/getUserCart";
 import { deleteCartItemAction } from "@/cartAction/removeCartItem";
 import { updateCartItemAction } from "@/cartAction/updateCartItem";
 import { Cart, CartProduct } from "@/types/cart.t";
-import React, { createContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 
-export const cartContext = createContext({});
+type CartContextValue = {
+  products: CartProduct[];
+  totalCartPrice: number;
+  totalCartItems: number;
+  isloading: boolean;
+  cartId: string;
+  addProductCart: (id: string) => ReturnType<typeof addProductToCartAction>;
+  deleteCartItem: (id: string) => ReturnType<typeof deleteCartItemAction>;
+  updateCartItem: (
+    id: string,
+    count: number,
+  ) => ReturnType<typeof updateCartItemAction>;
+  clearCartItem: () => ReturnType<typeof clearCartItemAction>;
+  afterPayment: () => void;
+};
+
+export const cartContext = createContext<CartContextValue | null>(null);
+
+export function useCartContext() {
+  const context = useContext(cartContext);
+  if (!context) {
+    throw new Error("useCartContext must be used within CartContextProvider");
+  }
+  return context;
+}
+
 const CartContextProvider = ({ children }: { children: React.ReactNode }) => {
   const [products, setProducts] = useState<CartProduct[]>([]);
   const [totalCartPrice, settotalCartPrice] = useState(0);
@@ -38,7 +63,6 @@ const CartContextProvider = ({ children }: { children: React.ReactNode }) => {
     const data = await addProductToCartAction(id);
 
     if (data.success) {
-      setCartId(data.cartId);
       await getUserCart();
     }
 

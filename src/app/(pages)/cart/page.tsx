@@ -2,11 +2,10 @@
 
 import Loading from "@/app/loading";
 import { Button } from "@/components/ui/button";
-import { cartContext } from "@/Context/CartContext";
+import { useCartContext } from "@/Context/CartContext";
 import { CartProduct } from "@/types/cart.t";
 import Image from "next/image";
 import Link from "next/link";
-import { useContext } from "react";
 
 const Cart = () => {
   const {
@@ -16,7 +15,7 @@ const Cart = () => {
     deleteCartItem,
     updateCartItem,
     clearCartItem,
-  } = useContext(cartContext);
+  } = useCartContext();
 
   if (isloading) {
     return <Loading />;

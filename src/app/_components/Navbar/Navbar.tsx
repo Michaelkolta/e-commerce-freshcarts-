@@ -1,6 +1,6 @@
 "use client";
 
-import { useContext, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { signOut, useSession } from "next-auth/react";
@@ -24,7 +24,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 import logo from "../../../../public/images/logo.png";
-import { cartContext } from "@/Context/CartContext";
+import { useCartContext } from "@/Context/CartContext";
 import { Badge } from "@/components/ui/badge";
 type IconName =
   | "gift"
@@ -169,7 +169,7 @@ export default function Navbar() {
 
   const { status } = useSession();
 
-  const { totalCartItems } = useContext(cartContext);
+  const { totalCartItems } = useCartContext();
 
   const isAuthenticated = status === "authenticated";
   const isUnauthenticated = status === "unauthenticated";
@@ -207,16 +207,18 @@ export default function Navbar() {
 
   const CategoriesDropdown = () => (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button
-          variant="ghost"
-          className={`${navLinkClass} h-auto justify-start px-2 font-normal`}
-        >
-          Categories
-          <span className="ml-1">
-            <Icon name="chevron-down" size={16} />
-          </span>
-        </Button>
+      <DropdownMenuTrigger
+        render={
+          <Button
+            variant="ghost"
+            className={`${navLinkClass} h-auto justify-start px-2 font-normal`}
+          />
+        }
+      >
+        Categories
+        <span className="ml-1">
+          <Icon name="chevron-down" size={16} />
+        </span>
       </DropdownMenuTrigger>
 
       <DropdownMenuContent
@@ -224,14 +226,17 @@ export default function Navbar() {
         className="w-56 rounded-xl border-gray-100 bg-white p-2 shadow-lg"
       >
         {categories.map(([label, href]) => (
-          <DropdownMenuItem key={href} asChild>
-            <Link
-              href={href}
-              onClick={closeSidebar}
-              className="cursor-pointer rounded-lg focus:bg-green-50 focus:text-green-600"
-            >
-              {label}
-            </Link>
+          <DropdownMenuItem
+            key={href}
+            render={
+              <Link
+                href={href}
+                onClick={closeSidebar}
+                className="cursor-pointer rounded-lg focus:bg-green-50 focus:text-green-600"
+              />
+            }
+          >
+            {label}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>
